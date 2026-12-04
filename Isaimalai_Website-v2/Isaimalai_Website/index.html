@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISAIMALAI 2027 | ISAI SAARAL — Grand Music Festival</title>
+  <meta name="description" content="Isaimalai 2027 | Isai Saaral — Experience a monumental night of live Tamil music featuring Ilaiyaraaja, Vijay Antony, and Hip Hop Tamizha (Aadhi) on 31 January 2027." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- QRCode.js CDN with graceful offline fallback built into js/script.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <!-- Full-Screen Celebration Blast Canvas (Triggers on Registration) -->
+  <canvas id="celebrationCanvas" aria-hidden="true"></canvas>
+
+  <!-- Live Concert Stage Atmosphere & Spotlights -->
+  <div class="concert-stage-bg" aria-hidden="true">
+    <div class="stage-grid-floor"></div>
+    <div class="spotlight-beam beam-1"></div>
+    <div class="spotlight-beam beam-2"></div>
+    <div class="spotlight-beam beam-3"></div>
+    <div class="spotlight-beam beam-4"></div>
+    <span class="orb orb-violet"></span>
+    <span class="orb orb-pink"></span>
+    <span class="orb orb-blue"></span>
+    <div class="crowd-silhouette"></div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand" aria-label="Isaimalai 2027 Home">
+        <span class="brand-emblem">✦</span>
+        <div class="brand-text">
+          <span class="brand-title">ISAIMALAI <span class="gold-text">2027</span></span>
+          <span class="brand-sub">ISAI SAARAL</span>
+        </div>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMenu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#countdown" class="nav-link">Countdown</a>
+        <a href="#artists" class="nav-link">Artists</a>
+        <a href="#trailer" class="nav-link">Trailer</a>
+        <a href="#tickets" class="nav-link">Passes</a>
+        <a href="#venue" class="nav-link">Experience</a>
+        <a href="#register" class="nav-link nav-cta">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container hero-content reveal">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          <span>31 JANUARY 2027 • 4:00 PM IST</span>
+        </div>
+        <h1 class="hero-title">
+          ISAIMALAI <span class="gradient-text">2027</span>
+        </h1>
+        <p class="hero-subtitle">ISAI SAARAL — A Symphony of Legends &amp; Rhythm</p>
+        <p class="hero-desc">
+          Step into an electric arena where timeless orchestral mastery meets stadium pyro, laser beams, and roaring live beats under the festival night sky.
+        </p>
+
+        <!-- Animated Stage Equalizer -->
+        <div class="stage-equalizer" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#tickets" class="btn btn-primary">Explore Festival Passes</a>
+          <a href="#trailer" class="btn btn-glass">
+            <span class="play-glyph">▶</span> Watch Official Trailer
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Countdown Timer Section -->
+    <section class="section countdown-section" id="countdown">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">THE COUNTDOWN BEGINS</span>
+          <h2 class="section-title">Gates Open in <span class="gold-text">IST</span></h2>
+          <p class="section-desc">31 January 2027 at 4:00 PM India Standard Time (UTC+05:30)</p>
+        </div>
+
+        <div class="countdown-wrapper reveal" id="countdownContainer">
+          <div class="countdown-grid" id="countdownGrid" role="timer" aria-live="off">
+            <div class="countdown-card">
+              <div class="countdown-value" id="cd-days">--</div>
+              <div class="countdown-label">Days</div>
+            </div>
+            <div class="countdown-card">
+              <div class="countdown-value" id="cd-hours">--</div>
+              <div class="countdown-label">Hours</div>
+            </div>
+            <div class="countdown-card">
+              <div class="countdown-value" id="cd-minutes">--</div>
+              <div class="countdown-label">Minutes</div>
+            </div>
+            <div class="countdown-card">
+              <div class="countdown-value" id="cd-seconds">--</div>
+              <div class="countdown-label">Seconds</div>
+            </div>
+          </div>
+
+          <div class="event-started-banner hidden" id="eventStartedBanner" role="status">
+            <h3>✦ ISAIMALAI 2027 HAS OFFICIALLY BEGUN! ✦</h3>
+            <p>The stage lights are blazing—welcome to Isai Saaral 2027.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Artists Lineup Section -->
+    <section class="section artists-section" id="artists">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">HEADLINING LINEUP</span>
+          <h2 class="section-title">Icons of <span class="gradient-text">Sound &amp; Soul</span></h2>
+          <p class="section-desc">Three powerhouse musical eras sharing one monumental stage.</p>
+        </div>
+
+        <div class="artists-grid">
+          <!-- Artist 1: Ilaiyaraaja -->
+          <article class="artist-card reveal">
+            <div class="artist-media">
+              <img src="assets/ilaiyaraaja.jpg" alt="Isaignani Ilaiyaraaja conducting live" loading="lazy" />
+              <span class="artist-tag">MAESTRO HEADLINER</span>
+            </div>
+            <div class="artist-body">
+              <div class="artist-meta">
+                <span class="artist-genre">Symphonic &amp; Classical Film Score</span>
+                <span class="artist-time">🕒 Schedule TBA</span>
+              </div>
+              <h3 class="artist-name">Ilaiyaraaja</h3>
+              <p class="artist-desc">
+                The legendary composer whose timeless melodies and orchestral brilliance have defined generations of Indian cinema and live symphonic concerts.
+              </p>
+            </div>
+          </article>
+
+          <!-- Artist 2: Vijay Antony -->
+          <article class="artist-card reveal">
+            <div class="artist-media">
+              <img src="assets/vijay-antony.jpg" alt="Vijay Antony performing live in concert" loading="lazy" />
+              <span class="artist-tag">LIVE IN CONCERT</span>
+            </div>
+            <div class="artist-body">
+              <div class="artist-meta">
+                <span class="artist-genre">Electronic, Folk &amp; Cinematic Anthems</span>
+                <span class="artist-time">🕒 Schedule TBA</span>
+              </div>
+              <h3 class="artist-name">Vijay Antony</h3>
+              <p class="artist-desc">
+                Renowned composer and live performer bringing electrifying basslines, chart-topping hits, and high-energy stadium anthems to the stage.
+              </p>
+            </div>
+          </article>
+
+          <!-- Artist 3: Hip Hop Tamizha (Aadhi) -->
+          <article class="artist-card reveal">
+            <div class="artist-media">
+              <img src="assets/hiphop-tamizha.jpg" alt="Hip Hop Tamizha Aadhi performing live on stage" loading="lazy" />
+              <span class="artist-tag">TAMIL HIP HOP PIONEER</span>
+            </div>
+            <div class="artist-body">
+              <div class="artist-meta">
+                <span class="artist-genre">Tamil Hip Hop, Rap &amp; Indie Rock</span>
+                <span class="artist-time">🕒 Schedule TBA</span>
+              </div>
+              <h3 class="artist-name">Hip Hop Tamizha (Aadhi)</h3>
+              <p class="artist-desc">
+                Pioneering independent Tamil hip-hop sensation delivering explosive rhythms, crowd-roaring hooks, and unforgettable stage energy.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official Festival Trailer Section -->
+    <section class="section trailer-section" id="trailer">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">OFFICIAL LIVE FINALE PROMO</span>
+          <h2 class="section-title">Experience <span class="gold-text">Isai Saaral</span></h2>
+          <p class="section-desc">Feel the pyro, stage energy, and roar of the crowd leading up to 31 January 2027.</p>
+        </div>
+
+        <div class="video-shell reveal" id="videoShell">
+          <div class="video-frame">
+            <video
+              id="festivalVideo"
+              src="assets/festival-trailer.mp4"
+              poster="assets/vijay-antony.jpg"
+              playsinline
+              preload="metadata"
+            >
+              Your browser does not support the HTML5 video tag.
+            </video>
+
+            <button class="video-center-btn" id="centerPlayBtn" aria-label="Play festival trailer">
+              <span class="center-icon">▶</span>
+            </button>
+
+            <div class="video-controls" id="videoControls">
+              <button type="button" class="ctrl-btn" id="playPauseBtn" aria-label="Play or pause trailer">
+                <span id="playPauseIcon">▶</span>
+                <span id="playPauseLabel">Play</span>
+              </button>
+
+              <div class="progress-wrap" id="videoProgressWrap" role="slider" aria-label="Video timeline" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="progress-fill" id="videoProgressFill"></div>
+              </div>
+
+              <span class="video-time" id="videoTime">0:00 / 0:00</span>
+
+              <button type="button" class="ctrl-btn" id="muteBtn" aria-label="Mute or unmute trailer">
+                <span id="muteIcon">🔊</span>
+              </button>
+
+              <button type="button" class="ctrl-btn" id="fullscreenBtn" aria-label="Toggle fullscreen">
+                <span>⛶</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ticket Booking Section -->
+    <section class="section tickets-section" id="tickets">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">FESTIVAL PASSES</span>
+          <h2 class="section-title">Choose Your <span class="gradient-text">Experience</span></h2>
+          <p class="section-desc">Select a pass tier below to pre-fill your demonstration pass registration.</p>
+        </div>
+
+        <div class="tickets-grid">
+          <!-- General Pass -->
+          <div class="ticket-card reveal" data-tier="GENERAL" data-price="299">
+            <div class="ticket-header">
+              <span class="ticket-tier">GENERAL</span>
+              <div class="ticket-price">₹299<span>/ pass</span></div>
+            </div>
+            <ul class="ticket-benefits">
+              <li>✦ General Arena Standing Access</li>
+              <li>✦ Full Evening Concert Entry (4:00 PM IST)</li>
+              <li>✦ Access to Food &amp; Merchandise Zones</li>
+              <li>✦ Digital Demo Festival Pass with QR</li>
+            </ul>
+            <button type="button" class="btn btn-outline select-ticket-btn" data-ticket="GENERAL">
+              Book Now — ₹299
+            </button>
+          </div>
+
+          <!-- VIP Pass -->
+          <div class="ticket-card ticket-featured reveal" data-tier="VIP" data-price="599">
+            <div class="popular-ribbon">MOST POPULAR</div>
+            <div class="ticket-header">
+              <span class="ticket-tier">VIP</span>
+              <div class="ticket-price">₹599<span>/ pass</span></div>
+            </div>
+            <ul class="ticket-benefits">
+              <li>✦ Priority Fast-Track Gate Entry</li>
+              <li>✦ Elevated VIP Viewing Deck Access</li>
+              <li>✦ Dedicated Refreshment Lounge</li>
+              <li>✦ Commemorative Digital VIP Pass</li>
+            </ul>
+            <button type="button" class="btn btn-primary select-ticket-btn" data-ticket="VIP">
+              Book Now — ₹599
+            </button>
+          </div>
+
+          <!-- Premium Pass -->
+          <div class="ticket-card ticket-gold reveal" data-tier="PREMIUM" data-price="999">
+            <div class="ticket-header">
+              <span class="ticket-tier">PREMIUM</span>
+              <div class="ticket-price">₹999<span>/ pass</span></div>
+            </div>
+            <ul class="ticket-benefits">
+              <li>✦ Front-Row Golden Circle Stage Access</li>
+              <li>✦ Exclusive Red-Carpet Lounge &amp; Hospitality</li>
+              <li>✦ Official Isaimalai 2027 Collector Lanyard</li>
+              <li>✦ Priority Digital Golden Pass with QR</li>
+            </ul>
+            <button type="button" class="btn btn-gold select-ticket-btn" data-ticket="PREMIUM">
+              Book Now — ₹999
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Arena Experience, Guidelines & FAQ Section -->
+    <section class="section experience-section" id="venue">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">ARENA &amp; FESTIVAL GUIDE</span>
+          <h2 class="section-title">Concert <span class="gold-text">Experience &amp; Info</span></h2>
+          <p class="section-desc">Everything you need to know for an electrifying night at Isaimalai 2027.</p>
+        </div>
+
+        <div class="highlights-grid reveal">
+          <div class="highlight-card">
+            <span class="highlight-icon">🔊</span>
+            <h3>360° Concert Acoustics</h3>
+            <p>Line-array stadium sound architecture engineered for crystal-clear symphonic strings and chest-thumping bass.</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-icon">✨</span>
+            <h3>Laser &amp; Pyro Arena</h3>
+            <p>Synchronized stage lighting, LED monoliths, and grand finale pyrotechnics throughout the evening.</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-icon">🍔</span>
+            <h3>Night Food Carnival</h3>
+            <p>Curated South Indian street delicacies, artisan beverages, and official Isaimalai 2027 merch booths.</p>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-icon">🚪</span>
+            <h3>Gates &amp; Entry</h3>
+            <p>Gates open at 4:00 PM IST on 31 January 2027. Keep your digital QR pass ready for instant check-in.</p>
+          </div>
+        </div>
+
+        <!-- Interactive Festival FAQ Accordion -->
+        <div class="faq-wrapper reveal">
+          <h3 class="faq-heading">Frequently Asked Questions</h3>
+          <div class="faq-list">
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>What time do the festival gates open?</span>
+                <span class="faq-arrow">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>Festival gates open at 4:00 PM IST on 31 January 2027. Early arrival is recommended for security screening and arena access.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>How does the Digital Festival Pass &amp; QR code work?</span>
+                <span class="faq-arrow">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>Once you submit the registration form below, a unique booking reference (<code>IM27-XXXXXX</code>) and scannable QR pass are generated immediately. You can print it or download a high-resolution PNG pass directly to your device. Note that this portal generates demonstration passes only.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>Can I book multiple passes in one registration?</span>
+                <span class="faq-arrow">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>Yes! You can select between 1 and 10 passes per registration across GENERAL (₹299), VIP (₹599), or PREMIUM (₹999) tiers.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>Are re-entry and outside food permitted?</span>
+                <span class="faq-arrow">+</span>
+              </button>
+              <div class="faq-answer">
+                <p>Standard arena entry is single-entry per pass. Outside food, beverages, and professional recording rigs are not permitted inside the concert arena; curated food stalls are available on-site.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Registration & Digital Pass Section -->
+    <section class="section register-section" id="register">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">DEMO PASS GENERATOR</span>
+          <h2 class="section-title">Reserve Your <span class="gold-text">Festival Pass</span></h2>
+          <p class="section-desc">Complete your registration details below to trigger your pass &amp; stage celebration.</p>
+        </div>
+
+        <div class="register-layout">
+          <!-- Registration Form -->
+          <form class="register-form reveal" id="registrationForm" novalidate>
+            <div class="demo-notice">
+              <strong>Demo Registration Notice:</strong> This portal generates a preview demonstration pass only. No real payment is processed and this does not constitute an official venue admission ticket.
+            </div>
+
+            <div class="form-group">
+              <label for="fullName">Full Name <span class="req">*</span></label>
+              <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required autocomplete="name" />
+              <span class="error-msg" id="fullNameError" aria-live="polite"></span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email Address <span class="req">*</span></label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email" />
+                <span class="error-msg" id="emailError" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="mobile">Mobile Number <span class="req">*</span></label>
+                <div class="phone-input-group">
+                  <span class="country-code" aria-hidden="true">+91</span>
+                  <input
+                    type="tel"
+                    id="mobile"
+                    name="mobile"
+                    placeholder="+91 98765 43210"
+                    maxlength="14"
+                    inputmode="numeric"
+                    required
+                    autocomplete="tel"
+                  />
+                </div>
+                <span class="error-msg" id="mobileError" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ticketCategory">Ticket Category <span class="req">*</span></label>
+                <select id="ticketCategory" name="ticketCategory" required>
+                  <option value="">-- Select Pass Tier --</option>
+                  <option value="GENERAL">GENERAL — ₹299</option>
+                  <option value="VIP">VIP — ₹599</option>
+                  <option value="PREMIUM">PREMIUM — ₹999</option>
+                </select>
+                <span class="error-msg" id="ticketCategoryError" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="ticketQuantity">Ticket Quantity (1–10) <span class="req">*</span></label>
+                <input type="number" id="ticketQuantity" name="ticketQuantity" min="1" max="10" value="1" required />
+                <span class="error-msg" id="ticketQuantityError" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="live-summary" id="liveSummary">
+              <span>Estimated Demo Total:</span>
+              <strong id="liveTotalDisplay">₹0</strong>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Generate Digital Festival Pass</button>
+          </form>
+
+          <!-- Confirmation & Digital Pass Output -->
+          <div class="confirmation-panel hidden" id="confirmationPanel" aria-live="polite">
+            <div class="confirmation-header">
+              <span class="check-badge">✓</span>
+              <h3>Demo Registration Confirmed!</h3>
+              <p>Your demonstration pass for <strong>Isaimalai 2027 | Isai Saaral</strong> is ready below.</p>
+            </div>
+
+            <!-- Summary Card -->
+            <div class="booking-details-box">
+              <div class="detail-item">
+                <span>Booking Reference</span>
+                <strong class="gold-text" id="confRef">—</strong>
+              </div>
+              <div class="detail-item">
+                <span>Festival &amp; Date</span>
+                <strong>Isaimalai 2027 • 31 Jan 2027, 4:00 PM IST</strong>
+              </div>
+              <div class="detail-item">
+                <span>Participant</span>
+                <strong id="confName">—</strong>
+              </div>
+              <div class="detail-item">
+                <span>Email</span>
+                <strong id="confEmail">—</strong>
+              </div>
+              <div class="detail-item">
+                <span>Mobile</span>
+                <strong id="confMobile">—</strong>
+              </div>
+              <div class="detail-item">
+                <span>Pass Tier &amp; Qty</span>
+                <strong id="confTierQty">—</strong>
+              </div>
+              <div class="detail-item">
+                <span>Total Demo Price</span>
+                <strong class="neon-text" id="confTotal">—</strong>
+              </div>
+            </div>
+
+            <!-- Digital Festival Pass with QR Code -->
+            <div class="digital-pass" id="digitalPassCard">
+              <div class="pass-top">
+                <div>
+                  <span class="pass-kicker">ISAI SAARAL PRESENTS</span>
+                  <h4 class="pass-title">ISAIMALAI 2027</h4>
+                </div>
+                <span class="pass-tier-badge" id="passTierBadge">VIP</span>
+              </div>
+
+              <div class="pass-body">
+                <div class="pass-info">
+                  <div class="pass-field">
+                    <label>PARTICIPANT NAME</label>
+                    <p id="passHolderName">—</p>
+                  </div>
+                  <div class="pass-field-row">
+                    <div class="pass-field">
+                      <label>EVENT DATE &amp; TIME</label>
+                      <p>31 JAN 2027 • 4:00 PM IST</p>
+                    </div>
+                    <div class="pass-field">
+                      <label>QUANTITY</label>
+                      <p id="passQty">1 PASS</p>
+                    </div>
+                  </div>
+                  <div class="pass-field">
+                    <label>BOOKING REFERENCE</label>
+                    <p class="pass-ref-code" id="passRefCode">IM27-XXXXXX</p>
+                  </div>
+                </div>
+
+                <div class="pass-qr-wrap">
+                  <div id="qrcode" class="qr-box" aria-label="Booking QR Code"></div>
+                  <span class="qr-caption">SCAN DEMO PASS</span>
+                </div>
+              </div>
+
+              <div class="pass-footer">
+                <span>DEMONSTRATION PASS ONLY — NOT AN OFFICIAL ADMISSION TICKET</span>
+              </div>
+            </div>
+
+            <div class="pass-actions">
+              <button type="button" class="btn btn-primary" id="replayBlastBtn">🎆 Replay Celebration</button>
+              <button type="button" class="btn btn-outline" id="printPassBtn">🖨 Print Pass</button>
+              <button type="button" class="btn btn-gold" id="downloadPassBtn">⬇ Save / Download Pass</button>
+              <button type="button" class="btn btn-glass" id="newBookingBtn">Register Another</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Scroll back to top">↑</button>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <h3>ISAIMALAI <span class="gold-text">2027</span> | ISAI SAARAL</h3>
+        <p>31 January 2027 • 4:00 PM IST • Live Concert Arena</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#countdown">Countdown</a>
+        <a href="#artists">Artists</a>
+        <a href="#trailer">Trailer</a>
+        <a href="#tickets">Passes</a>
+        <a href="#venue">FAQ</a>
+        <a href="#register">Register</a>
+      </div>
+      <p class="footer-disclaimer">
+        Editorial Festival Showcase &amp; Demonstration Registration Portal. Passes generated on this site are for demonstration purposes only.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
